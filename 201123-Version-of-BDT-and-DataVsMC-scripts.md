@@ -43,7 +43,7 @@
 8. FatJet_deepTagMD_H4qvsQCD 
 
 ## Weights
-Only LHE weights are used 
+Only LHE weights are used. 
 1. ggH MC: 43920/999000
 2. BGenFilter: 
 
