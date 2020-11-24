@@ -142,4 +142,4 @@ Data:
 3. Max pt FatJets and corresponding variables placed into 1 DataFrame
 4. LHE_HT weights, lumi weights, npvs weights added to corresponding events 
 5. Ultimate weight calculated by LHE_HT weights * lumi weights * npvs weights
-6. Histograms of each variables are calculated (ultimate weights applied here)
+6. Histograms of each variable are calculated (ultimate weights applied here)
