@@ -82,7 +82,9 @@ Background MC:
 
 ## Performance 
 train set auc: 0.8492
+
 test set auc: 0.8431
+
 difference: 0.0061
 
 ## Workflow 
