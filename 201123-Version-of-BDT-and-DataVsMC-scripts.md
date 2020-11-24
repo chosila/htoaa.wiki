@@ -1,4 +1,5 @@
-**Table of Contents **
+
+ **Table of Contents**
 
 * [BDT](#BDT) 
   * [Hyperparameters](#Hyperparameters)
