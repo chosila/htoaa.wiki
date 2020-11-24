@@ -1,3 +1,21 @@
+** Table of Contents ** 
+
+* [BDT](#BDT) 
+  * [Hyperparameters](#Hyperparameters)
+  * [Cuts](#Cuts)
+  * [Training Variables](#Training-Variables)
+  * [Weights](#Weights)
+  * [Files used](#Files-used) 
+  * [Performance](#Performance)
+  * [Workflow](#Workflow)
+* [Data Vs MC](#Data-Vs-MC)
+  * [Cuts](#dataVsMC-Cuts)
+  * [Variables plotted](#Variables-plotted)
+  * [Weights](#dataVsMC-Weights)
+  * [Files used](#dataVsMC-Files-used)
+  * [Workflow](#dataVsMC-Workflow)
+
+
 # BDT
 ## Hyperparameters: 
 1. number of trees (ntrees): 400
@@ -77,7 +95,7 @@ difference: 0.0061
 
 # Data Vs MC
 
-## Cuts 
+## Cuts <a name="dataVsMC-Cuts"></a>
 FatJet cuts are same as BDT (except for FatJet_pt), with additional muon cuts: 
 1. FatJet_pt > 240
 2. Muon_pt > 6
@@ -103,10 +121,10 @@ FatJet cuts are same as BDT (except for FatJet_pt), with additional muon cuts:
 14. Muon_ip3d
 15. Muon_dxy/Muon_dxyErr
 
-## Weights 
+## Weights <a name="dataVsMC-Weights"></a>
 Same LHE_HT weights are used as above with additional lumi and npvs weights provided by Brooks. 
 
-## Files used 
+## Files used  <a name="dataVsMC-Files-used"></a>
 The tighter version of the background MC skims were used: 
 `/cms/data/store/user/abrinke1/NanoAOD/2018/MC/QCD/QCD_bEnriched/Nano25Oct2019/SkimsFatJet/QCD_bEnriched_nFat1_doubB_0p8_deepB_Med_massH_90_200_msoft_90_200_pT_240_Mu_pT_6_IP_2_softId.root`
 
@@ -115,7 +133,7 @@ The tighter version of the background MC skims were used:
 Data: 
 `/cms/data/store/user/abrinke1/NanoAOD/2018/data/ParkingBPH4/Run2018D-05May2019promptD-v1/SkimsFatJet/2018D_Parked_promptD-v1_200218_214714_Skim_nFat1_doubB_0p8_deepB_Med_massH_90_200_msoft_90_200_pT_240_Mu_pT_6_IP_2_softId.root`
 
-## Workflow
+## Workflow <a name="dataVsMC-Workflow"></a>
 1. data from root files loaded into multiple DataFrames
 2. cuts are applied 
 3. max pt FatJets and corresponding variables placed into 1 DataFrame
