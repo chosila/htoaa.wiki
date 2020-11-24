@@ -7,7 +7,7 @@
 
 ## Cuts: 
 1. FatJet_pt > 170 
-2. FatJet_eta < 2.4
+2. |FatJet_eta| < 2.4
 3. FatJet_btagDDBvL > 0.8
 4. FatJet_btagDeepB < 0.4184
 5. 90 < FatJet_msoftdrop < 200
@@ -52,12 +52,12 @@ Only LHE weights are used
 
 
 
-## MC used 
+## Files used 
 Signal MC: 
-1. ggH_HPT (/cms/data/store/user/mcmaster/GGH_HPT.root) 
+1. ggH_HPT (`/cms/data/store/user/mcmaster/GGH_HPT.root`) 
 Background MC: 
-1. bEnriched (/home/chosila/Projects/htoaa/QCD_bEnriched) 
-2. BGenFilter (/home/chosila/Projects/htoaa/QCD_BGenFilter)
+1. bEnriched (`/home/chosila/Projects/htoaa/QCD_bEnriched`) 
+2. BGenFilter (`/home/chosila/Projects/htoaa/QCD_BGenFilter`)
 
 
 
@@ -76,3 +76,49 @@ difference: 0.0061
 7. train (weights are applied here) 
 
 # Data Vs MC
+
+## Cuts 
+FatJet cuts are same as BDT (except for FatJet_pt), with additional muon cuts: 
+1. FatJet_pt > 240
+2. Muon_pt > 6
+3. |Muon_eta| < 2.4
+4. Muon_ip3d < 0.5
+5. |Muon_dxy/Muon_dxyErr| > 2
+
+
+## Variables plotted
+1. FatJet_pt
+2. FatJet_eta
+3. FatJet_mass
+4. FatJet_btagCSVV2
+5. FatJet_btagDeepB
+6. FatJet_msoftdrop
+7. FatJet_btagDDBvL
+8. FatJet_deepTagMD_H4qvsQCD 
+9. LHE_HT (for sanity check)
+10. Muon_pt
+11. PV_npvs
+12. PV_npvsGood
+13. Muon_eta
+14. Muon_ip3d
+15. Muon_dxy/Muon_dxyErr
+
+## Weights 
+Same LHE_HT weights are used as above with additional lumi and npvs weights provided by Brooks. 
+
+## Files used 
+The tighter version of the background MC skims were used: 
+`/cms/data/store/user/abrinke1/NanoAOD/2018/MC/QCD/QCD_bEnriched/Nano25Oct2019/SkimsFatJet/QCD_bEnriched_nFat1_doubB_0p8_deepB_Med_massH_90_200_msoft_90_200_pT_240_Mu_pT_6_IP_2_softId.root`
+
+`/cms/data/store/user/abrinke1/NanoAOD/2018/MC/QCD/QCD_BGenFilter/Nano25Oct2019/SkimsFatJet/QCD_BGen_nFat1_doubB_0p8_deepB_Med_massH_90_200_msoft_90_200_pT_240_Mu_pT_6_IP_2_softId.root`
+
+Data: 
+`/cms/data/store/user/abrinke1/NanoAOD/2018/data/ParkingBPH4/Run2018D-05May2019promptD-v1/SkimsFatJet/2018D_Parked_promptD-v1_200218_214714_Skim_nFat1_doubB_0p8_deepB_Med_massH_90_200_msoft_90_200_pT_240_Mu_pT_6_IP_2_softId.root`
+
+## Workflow
+1. data from root files loaded into multiple DataFrames
+2. cuts are applied 
+3. max pt FatJets and corresponding variables placed into 1 DataFrame
+4. LHE_HT weights, lumi weights, npvs weights added to corresponding events 
+5. ultimate weight calculated by LHE_HT weights * lumi weights * npvs weights
+6. histograms of each variables are calculated (ultimate weights applied here)
