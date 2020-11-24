@@ -1,3 +1,4 @@
+# BDT
 ## Hyperparameters: 
 1. number of trees (ntrees): 400
 2. tree depth: 2
@@ -52,7 +53,8 @@ Only LHE weights are used
 
 
 ## MC used 
-Signal MC used: ggH_HPT (/cms/data/store/user/mcmaster/GGH_HPT.root) 
+Signal MC: 
+1. ggH_HPT (/cms/data/store/user/mcmaster/GGH_HPT.root) 
 Background MC: 
 1. bEnriched (/home/chosila/Projects/htoaa/QCD_bEnriched) 
 2. BGenFilter (/home/chosila/Projects/htoaa/QCD_BGenFilter)
@@ -72,3 +74,5 @@ difference: 0.0061
 5. bEnriched dataframe cropped to match the size of the BGen dataframe (working on weighing the events instead) 
 6. Data set split into 60% training, 40% testing (big testing set required for cross validation to use early stopping and prevent overtraining)
 7. train (weights are applied here) 
+
+# Data Vs MC
