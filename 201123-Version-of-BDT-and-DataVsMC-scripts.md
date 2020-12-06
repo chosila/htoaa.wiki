@@ -89,9 +89,9 @@ difference: 0.0061
 
 ## Workflow 
 1. Variables from root files read into multiple pandas DataFrames
-2. Cuts applied 
+2. Cuts are applied to each variable. Events containing variables that do not pass the cuts are then cut out as well. 
 3. Max pt FatJet and corresponding variables are read into 1 compact dataframe 
-4. Weights and tag (1=signal/0=background) also added to dataframe
+4. LHE_HT Weights and tag (1=signal/0=background) also added to dataframe
 5. bEnriched dataframe cropped to match the size of the BGen dataframe (working on weighing the events instead) 
 6. Data set split into 60% training, 40% testing (big testing set required for cross validation to use early stopping and prevent overtraining)
 7. Train (weights are applied here) 
@@ -138,8 +138,8 @@ Data:
 
 ## Workflow <a name="dataVsMC-Workflow"></a>
 1. Data from root files loaded into multiple DataFrames
-2. Cuts are applied 
-3. Max pt FatJets and corresponding variables placed into 1 DataFrame
+2. Cuts are applied to each variable. Events containing variables that do not pass cuts are also eliminated.
+3. Max pt FatJets+corresponding fatjet variables and max pt Muons+corresponding muon variables placed into 1 DataFrame
 4. LHE_HT weights, lumi weights, npvs weights added to corresponding events 
 5. Ultimate weight calculated by LHE_HT weights * lumi weights * npvs weights
 6. Histograms of each variable are calculated (ultimate weights applied here)
