@@ -44,7 +44,7 @@
 
 ## Weights
 Only LHE weights are used. 
-1. ggH MC: 43920/999000
+1. ggH MC: 1
 2. BGenFilter: 
 
 |LHE_HT Range|Weight|
