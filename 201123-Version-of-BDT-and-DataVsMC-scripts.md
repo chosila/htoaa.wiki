@@ -16,6 +16,9 @@
   * [Files used](#dataVsMC-Files-used)
   * [Workflow](#dataVsMC-Workflow)
 * [Neural Network](#Neural-Network)
+  * [Replacements](#Replacements)
+  * [Cuts](#Cuts)
+  * [Weights](#Weights)
 
 
 # BDT
