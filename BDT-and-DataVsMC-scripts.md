@@ -72,7 +72,11 @@ Medium discriminatory
 ## Weights
 
 Only LHE weights are used. 
-1. ggH MC: 1
+1. ggH MC:  
+
+[GGH weight code](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L345)  
+wgt = 3.9 - 0.4*log(FatJet_pt)/log(2)  
+wgt < 0.1 --> 0.1
 
 
 
@@ -90,6 +94,10 @@ Only LHE weights are used.
 | 1500-2000 |  0.003594 | 
 | 2000-Inf | 0.001401 | 
 
+QCD Correction:  
+wgt = 4.346 - 0.356*log(LHE_HT)/log(2). 
+wgt < 0.1 --> 0.1
+
 3. bEnriched: 
 
 [bEnr weights code](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L375)
@@ -104,16 +112,44 @@ Only LHE weights are used.
 | 1500-2000 |  0.0024 | 
 | 2000-Inf | 0.00044 | 
 
+QCD correction:   
+wgt = 4.346 - 0.356*log(LHE_HT)/log(2)  
+wgt < 0.1 --> 0.1
+
+4. TTBar Jets: 
+[TTbar weight code ](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L402)  
+wgt = 831760.0 / 10244307
+
+5. ZJets:  
+[ZJets weight code](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L405)
+  
+|LHE_HT range|Weight|
+|------------|------|
+| 400-600 | 145400/16704355 |
+| 600-800 | 34000/14642701 |
+| > 800 | 18670/10561192 | 
+
+6. WJets:  
+[WJets weight code ](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L415)
+
+|LHE_HT range|Weight|
+|------------|------|
+| 400-600 | 315600/10071273 |
+| 600-800 | 68570/15298056 |
+| > 800 | 34900/14627242 | 
+
 
 
 ## Files used 
 Signal MC: 
 1. ggH_HPT (`/cms/data/store/user/mcmaster/GGH_HPT.root`) 
 Background MC: 
-1. bEnriched (`/home/chosila/Projects/htoaa/QCD_bEnriched`) 
-2. BGenFilter (`/home/chosila/Projects/htoaa/QCD_BGenFilter`)
-
-
+I do not remember where the files were copied from, as these are older than (ls /cms/data/store/user/abrinke1/NanoAOD/2018/MC/QCD/QCD_bEnriched/Nano25Oct2019/SkimsFatJet/*root | grep "HT" | grep "doubB_0p8") but I can retrain my BDT using the newer dataset. 
+1. bEnriched QCD (`/home/chosila/Projects/htoaa/QCD_bEnriched`) 
+2. BGenFilter QCD (`/home/chosila/Projects/htoaa/QCD_BGenFilter`)
+3. WJets (/cms/data/store/user/abrinke1/NanoAOD/2018/MC/WJets/WJetsToQQ_qc19_3j_TuneCP5_13TeV-madgraphMLM-pythia8/Nano25Oct2019/SkimsFatJet/) (Jan 16, 20)
+4. ZJets (/cms/data/store/user/abrinke1/NanoAOD/2018/MC/ZJets/ZJetsToQQ_qc19_4j_TuneCP5_13TeV-madgraphMLM-pythia8/Nano25Oct2019/SkimsFatJet/) (Jan 16, 20)
+5. TTbar (/cms/data/store/user/abrinke1/NanoAOD/2018/MC/TTJets/TTJets_TuneCP5_13TeV-madgraphMLM-pythia8/Nano25Oct2019/SkimsFatJet/) (Jan 16, 20)
 
 ## Performance 
 train set auc: 0.8492
