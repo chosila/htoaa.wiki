@@ -22,21 +22,26 @@
 
 
 # BDT
-## Hyperparameters: 
+## Hyperparameters:
+[BDT Code](https://github.com/chosila/htoaa/blob/extraBg/htoaa_BDT3.py) 
 1. number of trees (ntrees): 400
 2. tree depth: 2
 3. learning rate (lr): 0.01
 4. min child weight (mcw): 3 
 
 ## Cuts: 
+[Cuts Code ](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L275)
 1. FatJet_pt > 170 
 2. |FatJet_eta| < 2.4
 3. FatJet_btagDDBvL > 0.8
-4. FatJet_btagDeepB < 0.4184
+4. FatJet_btagDeepB > 0.4184
 5. 90 < FatJet_msoftdrop < 200
 6. 90 < FatJet_mass < 200
 
 ## Training Variables: 
+[Training variables code ](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L111)
+
+Baseline 
 1. FatJet_pt
 2. FatJet_eta
 3. FatJet_mass
@@ -46,10 +51,34 @@
 7. FatJet_btagDDBvL
 8. FatJet_deepTagMD_H4qvsQCD 
 
+High discriminatory
+1. FatJet_n2b1
+2. SubJet_mass(1)
+3. SubJet_mass(2)
+4. SubJet_tau1(1)
+5. FatJet_nSV 
+
+Medium discriminatory 
+1. FatJet_n3b1
+2. FatJet_tau2
+3. SubJet_n2b1(1)
+4. SubJet_pt(1)|FatJet_pt
+5. SubJet_pt(2)|FatJet_pt
+6. SubJet_btagDeepB(2)
+7. SubJet_tau1(2)
+
+
+
 ## Weights
+
 Only LHE weights are used. 
 1. ggH MC: 1
+
+
+
 2. BGenFilter: 
+
+[BGen weights code](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L349)## 
 
 |LHE_HT Range|Weight|
 |----------|-------|
@@ -62,6 +91,8 @@ Only LHE weights are used.
 | 2000-Inf | 0.001401 | 
 
 3. bEnriched: 
+
+[bEnr weights code](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L375)
 
 |LHE_HT Range|Weight|
 |----------|-------|
@@ -105,7 +136,7 @@ difference: 0.0061
 ## Cuts <a name="dataVsMC-Cuts"></a>
 FatJet cuts are same as BDT (except for FatJet_pt), with additional muon cuts: 
 1. FatJet_pt > 240
-2. Muon_pt > 6
+2. Muon_pt > 7
 3. |Muon_eta| < 2.4
 4. Muon_ip3d < 0.5
 5. |Muon_dxy/Muon_dxyErr| > 2
@@ -129,7 +160,9 @@ FatJet cuts are same as BDT (except for FatJet_pt), with additional muon cuts:
 15. Muon_dxy/Muon_dxyErr
 
 ## Weights <a name="dataVsMC-Weights"></a>
-Same LHE_HT weights are used as above with additional lumi and npvs weights provided by Brooks. 
+Same LHE_HT weights are used as above with additional lumi and npvs weights provided by Brooks.
+ 
+[lumi](https://github.com/chosila/htoaa/blob/extraBg/muontensor/MuonLtensor.p) and [npvs](https://github.com/chosila/htoaa/blob/extraBg/muontensor/MuonRtensor.p) weights
 
 ## Files used  <a name="dataVsMC-Files-used"></a>
 The tighter version of the background MC skims were used: 
