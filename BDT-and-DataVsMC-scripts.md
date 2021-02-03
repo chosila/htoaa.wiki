@@ -67,7 +67,7 @@ Medium discriminatory
 6. SubJet_btagDeepB(2)
 7. SubJet_tau1(2)
 
-
+Note: currently I am using the baseline + high discriminatory to match Brooks' NN
 
 ## Weights
 
@@ -98,7 +98,9 @@ QCD Correction:
 wgt = 4.346 - 0.356*log(LHE_HT)/log(2). 
 wgt < 0.1 --> 0.1
 
-final_weights = LHE_weights*QCD_corrections, then scaled so sum = 21.56
+Xsec_wgt = 21.56
+
+final_weights = LHE_weights*QCD_corrections*Xsec_wgt
 
 3. bEnriched: 
 
@@ -118,7 +120,9 @@ QCD correction:
 wgt = 4.346 - 0.356*log(LHE_HT)/log(2)  
 wgt < 0.1 --> 0.1
 
-final_weights = LHE_weights*QCD_corrections, then scaled so sum = 8.20
+Xsec_wgt = 8.20
+
+final_weights = LHE_weights*QCD_corrections*Xsec_wgt
 
 4. TTBar Jets: 
 [TTbar weight code ](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L402)  
@@ -147,20 +151,21 @@ wgt = 831760.0 / 10244307
 ## Files used 
 Signal MC: 
 1. ggH_HPT (`/cms/data/store/user/mcmaster/GGH_HPT.root`) 
-Background MC: 
-I do not remember where the files were copied from, as these are older than (ls /cms/data/store/user/abrinke1/NanoAOD/2018/MC/QCD/QCD_bEnriched/Nano25Oct2019/SkimsFatJet/*root | grep "HT" | grep "doubB_0p8") but I can retrain my BDT using the newer dataset. 
-1. bEnriched QCD (`/home/chosila/Projects/htoaa/QCD_bEnriched`) 
-2. BGenFilter QCD (`/home/chosila/Projects/htoaa/QCD_BGenFilter`)
-3. WJets (/cms/data/store/user/abrinke1/NanoAOD/2018/MC/WJets/WJetsToQQ_qc19_3j_TuneCP5_13TeV-madgraphMLM-pythia8/Nano25Oct2019/SkimsFatJet/) (Jan 16, 20)
-4. ZJets (/cms/data/store/user/abrinke1/NanoAOD/2018/MC/ZJets/ZJetsToQQ_qc19_4j_TuneCP5_13TeV-madgraphMLM-pythia8/Nano25Oct2019/SkimsFatJet/) (Jan 16, 20)
-5. TTbar (/cms/data/store/user/abrinke1/NanoAOD/2018/MC/TTJets/TTJets_TuneCP5_13TeV-madgraphMLM-pythia8/Nano25Oct2019/SkimsFatJet/) (Jan 16, 20)
+
+link to background MC and data can be found at: [https://github.com/chosila/htoaa/blob/extraBg/htoaaRootFilesLoc.py](https://github.com/chosila/htoaa/blob/extraBg/htoaaRootFilesLoc.py)
+
+
+
 
 ## Performance 
-train set auc: 0.8492
+Using the baseline + high discriminatory variables:   
+ROC plots, BDT Scores: [http://hep.baylor.edu/chosila/htoaa/BDT/makeBDTHigh.html](http://hep.baylor.edu/chosila/htoaa/BDT/makeBDTHigh.html)
 
-test set auc: 0.8431
+train set auc: 0.92972
 
-difference: 0.0061
+test set auc: 0.92619
+
+difference: 0.00353
 
 ## Workflow 
 1. Variables from root files read into multiple pandas DataFrames
@@ -174,12 +179,13 @@ difference: 0.0061
 # Data Vs MC
 
 ## Cuts <a name="dataVsMC-Cuts"></a>
-FatJet cuts are same as BDT (except for FatJet_pt), with additional muon cuts: 
+FatJet cuts are same as BDT (except for FatJet_pt), with additional muon cuts + PV_npvsGood: 
 1. FatJet_pt > 240
 2. Muon_pt > 7
 3. |Muon_eta| < 2.4
 4. Muon_ip3d < 0.5
 5. |Muon_dxy/Muon_dxyErr| > 2
+6. PV_npvsGood >= 1
 
 
 ## Variables plotted
@@ -198,20 +204,29 @@ FatJet cuts are same as BDT (except for FatJet_pt), with additional muon cuts:
 13. Muon_eta
 14. Muon_ip3d
 15. Muon_dxy/Muon_dxyErr
+16. SubJet_mass(1)
+17. SubJet_mass(2)
+18. SubJet_tau1(1)
+19. FatJet_n3b1
+20. FatJet_tau2
+21. SubJet_n2b1(1)
+22. SubJet_pt(1)|FatJet_pt
+23. SubJet_pt(2)|FatJet_pt
+24. SubJet_btagDeepB(2)
+25. SubJet_tau1(2)
+26. Sensitivity (with backgrounds separated - still working on how to calculate the actual number for sensitivity when backgrounds are separated)
 
-## Weights <a name="dataVsMC-Weights"></a>
+## Weights <a name="dataVsMC-Weights"></a>  
+
+Parked data final_weight = 7.1055
+
 Same LHE_HT weights are used as above with additional lumi and npvs weights provided by Brooks.
  
 [lumi](https://github.com/chosila/htoaa/blob/extraBg/muontensor/MuonLtensor.p) and [npvs](https://github.com/chosila/htoaa/blob/extraBg/muontensor/MuonRtensor.p) weights
 
 ## Files used  <a name="dataVsMC-Files-used"></a>
-The tighter version of the background MC skims were used: 
-`/cms/data/store/user/abrinke1/NanoAOD/2018/MC/QCD/QCD_bEnriched/Nano25Oct2019/SkimsFatJet/QCD_bEnriched_nFat1_doubB_0p8_deepB_Med_massH_90_200_msoft_90_200_pT_240_Mu_pT_6_IP_2_softId.root`
+same files as BDT training
 
-`/cms/data/store/user/abrinke1/NanoAOD/2018/MC/QCD/QCD_BGenFilter/Nano25Oct2019/SkimsFatJet/QCD_BGen_nFat1_doubB_0p8_deepB_Med_massH_90_200_msoft_90_200_pT_240_Mu_pT_6_IP_2_softId.root`
-
-Data: 
-`/cms/data/store/user/abrinke1/NanoAOD/2018/data/ParkingBPH4/Run2018D-05May2019promptD-v1/SkimsFatJet/2018D_Parked_promptD-v1_200218_214714_Skim_nFat1_doubB_0p8_deepB_Med_massH_90_200_msoft_90_200_pT_240_Mu_pT_6_IP_2_softId.root`
 
 ## Workflow <a name="dataVsMC-Workflow"></a>
 1. Data from root files loaded into multiple DataFrames
