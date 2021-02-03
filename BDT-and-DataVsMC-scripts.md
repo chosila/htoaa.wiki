@@ -6,6 +6,7 @@
   * [Cuts](#Cuts)
   * [Training Variables](#Training-Variables)
   * [Weights](#Weights)
+  * [Replacements] (#Replacements)
   * [Files used](#Files-used) 
   * [Performance](#Performance)
   * [Workflow](#Workflow)
@@ -147,6 +148,11 @@ wgt = 831760.0 / 10244307
 | > 800 | 34900/14627242 | 
 
 
+## Replacements  
+FatJet subJetMass(1) == -1 --> 0  
+FatJet subJetMass(2) == -1 --> 0  
+FatJet SubJetTau(1) == -1 --> 0  
+FatJet subJetTau(2) == -1 --> 0  
 
 ## Files used 
 Signal MC: 
@@ -239,12 +245,12 @@ same files as BDT training
 # Neural Network
 
 ## Replacements:
-* FatJet n2b1 < 5 -> -2
-* FatJet submass1 == -1 -> 0
-* FatJet submass2 == -1 -> 0
-* FatJet subtau1 == -1 -> 0
-* FatJet subtau2 == -1 -> 0
-* FatJet eta -> abs(eta)
+* FatJet n2b1 < 5 -> -2  
+* FatJet submass1 == -1 -> 0  
+* FatJet submass2 == -1 -> 0  
+* FatJet subtau1 == -1 -> 0  
+* FatJet subtau2 == -1 -> 0  
+* FatJet eta -> abs(eta)  
 
 ## Cuts:
 * FatJet pT > 170
