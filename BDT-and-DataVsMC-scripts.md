@@ -6,7 +6,7 @@
   * [Cuts](#Cuts)
   * [Training Variables](#Training-Variables)
   * [Weights](#Weights)
-  * [Replacements] (#Replacements)
+  * [Replacements] (#bdt-replacements)
   * [Files used](#Files-used) 
   * [Performance](#Performance)
   * [Workflow](#Workflow)
@@ -95,10 +95,6 @@ wgt < 0.1 --> 0.1
 | 1500-2000 |  0.003594 | 
 | 2000-Inf | 0.001401 | 
 
-QCD Correction:  
-wgt = 4.346 - 0.356*log(LHE_HT)/log(2). 
-wgt < 0.1 --> 0.1
-
 Xsec_wgt = 21.56
 
 final_weights = LHE_weights*QCD_corrections*Xsec_wgt
@@ -116,10 +112,6 @@ final_weights = LHE_weights*QCD_corrections*Xsec_wgt
 | 1000-1500 | 0.024 | 
 | 1500-2000 |  0.0024 | 
 | 2000-Inf | 0.00044 | 
-
-QCD correction:   
-wgt = 4.346 - 0.356*log(LHE_HT)/log(2)  
-wgt < 0.1 --> 0.1
 
 Xsec_wgt = 8.20
 
@@ -147,8 +139,13 @@ wgt = 831760.0 / 10244307
 | 600-800 | 68570/15298056 |
 | > 800 | 34900/14627242 | 
 
+All backgrounds also contain QCD_corrections:  
+QCD Correction:  
+wgt = 4.346 - 0.356*log(LHE_HT)/log(2). 
+wgt < 0.1 --> 0.1
 
-## Replacements  
+
+## Replacements  <a name="bdt-replacements"></a>
 FatJet subJetMass(1) == -1 --> 0  
 FatJet subJetMass(2) == -1 --> 0  
 FatJet SubJetTau(1) == -1 --> 0  
