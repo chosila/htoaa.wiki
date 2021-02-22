@@ -183,7 +183,7 @@ difference: 0.00353
 
 ## Cuts <a name="dataVsMC-Cuts"></a>
 FatJet cuts are same as BDT (except for FatJet_pt), with additional muon cuts + PV_npvsGood: 
-1. FatJet_pt > 240
+1. FatJet_pt > 170
 2. Muon_pt > 7
 3. |Muon_eta| < 2.4
 4. Muon_ip3d < 0.5
