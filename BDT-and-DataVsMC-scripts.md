@@ -101,7 +101,7 @@ QCD Correction:
 wgt = 4.346 - 0.356*log(LHE_HT)/log(2). 
 wgt < 0.1 --> 0.1  
 
-final_weights = LHE_weights*QCD_corrections*Xsec_wgt
+final_weights = LHE_weights\*QCD_corrections\*Xsec_wgt
 
 3. bEnriched: 
 
@@ -122,7 +122,7 @@ QCD Correction:
 wgt = 4.346 - 0.356*log(LHE_HT)/log(2). 
 wgt < 0.1 --> 0.1  
 
-final_weights = LHE_weights*QCD_corrections*Xsec_wgt
+final_weights = LHE_weights\*QCD_corrections\*Xsec_wgt
 
 4. TTBar Jets: 
 [TTbar weight code ](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L402)  
