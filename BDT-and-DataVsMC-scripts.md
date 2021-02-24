@@ -14,6 +14,7 @@
   * [Cuts](#dataVsMC-Cuts)
   * [Variables plotted](#Variables-plotted)
   * [Weights](#dataVsMC-Weights)
+  * [Ratio plots](#BDT-ratio-plots)
   * [Files used](#dataVsMC-Files-used)
   * [Workflow](#dataVsMC-Workflow)
 * [Neural Network](#Neural-Network)
@@ -96,6 +97,9 @@ wgt < 0.1 --> 0.1
 | 2000-Inf | 0.001401 | 
 
 Xsec_wgt = 21.56
+QCD Correction:  
+wgt = 4.346 - 0.356*log(LHE_HT)/log(2). 
+wgt < 0.1 --> 0.1  
 
 final_weights = LHE_weights*QCD_corrections*Xsec_wgt
 
@@ -114,6 +118,9 @@ final_weights = LHE_weights*QCD_corrections*Xsec_wgt
 | 2000-Inf | 0.00044 | 
 
 Xsec_wgt = 8.20
+QCD Correction:  
+wgt = 4.346 - 0.356*log(LHE_HT)/log(2). 
+wgt < 0.1 --> 0.1  
 
 final_weights = LHE_weights*QCD_corrections*Xsec_wgt
 
@@ -139,10 +146,6 @@ wgt = 831760.0 / 10244307
 | 600-800 | 68570/15298056 |
 | > 800 | 34900/14627242 | 
 
-All backgrounds also contain QCD_corrections:  
-QCD Correction:  
-wgt = 4.346 - 0.356*log(LHE_HT)/log(2). 
-wgt < 0.1 --> 0.1
 
 
 ## Replacements  <a name="bdt-replacements"></a>
@@ -226,6 +229,11 @@ Parked data final_weight = 7.1055
 Same LHE_HT weights are used as above with additional lumi and npvs weights provided by Brooks.
  
 [lumi](https://github.com/chosila/htoaa/blob/extraBg/muontensor/MuonLtensor.p) and [npvs](https://github.com/chosila/htoaa/blob/extraBg/muontensor/MuonRtensor.p) weights
+
+## Ratio Plots <a name="BDT-ratio-plots"></a>  
+ratios are calculated with (MC - data)/MC.  
+Empty MC bins: ratio ==> zero (following root).
+
 
 ## Files used  <a name="dataVsMC-Files-used"></a>
 same files as BDT training
