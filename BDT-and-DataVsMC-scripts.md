@@ -88,7 +88,7 @@ wgt < 0.1 --> 0.1
 
 2. BGenFilter: 
 
-DAS name: [QCD_HT*to*_BGenFilter_TuneCP5_13TeV-madgraph-pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FQCD_HT*to*_BGenFilter_TuneCP5_13TeV-madgraph-pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
+DAS name: [QCD_HT\*to\*_BGenFilter_TuneCP5_13TeV-madgraph-pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FQCD_HT*to*_BGenFilter_TuneCP5_13TeV-madgraph-pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
 RunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v16_L1v1-v1
 
 [BGen weights code](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L349)## 
@@ -112,7 +112,7 @@ final_weights = LHE_weights\*QCD_corrections\*Xsec_wgt
 
 3. bEnriched: 
 
-DAS name: [QCD_bEnriched_HT*to*_TuneCP5_13TeV-madgraph-pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FQCD_bEnriched_HT*to*_TuneCP5_13TeV-madgraph-pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
+DAS name: [QCD_bEnriched_HT\*to\*_TuneCP5_13TeV-madgraph-pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FQCD_bEnriched_HT*to*_TuneCP5_13TeV-madgraph-pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
 
 [bEnr weights code](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L375)
 
@@ -135,7 +135,7 @@ final_weights = LHE_weights\*QCD_corrections\*Xsec_wgt
 
 4. QCD Inclusive: 
 
-DAS name: [QCD_HT*to*_TuneCP5_13TeV-madgraphMLM-pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FQCD_HT*to*_TuneCP5_13TeV-madgraphMLM-pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
+DAS name: [QCD_HT\*to\*_TuneCP5_13TeV-madgraphMLM-pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FQCD_HT*to*_TuneCP5_13TeV-madgraphMLM-pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
   - May also want to investigate [QCD_HT*to*_TuneCP5_PSWeights_13TeV-madgraph-pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FQCD_HT*to*_TuneCP5_PSWeights_13TeV-madgraph-pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
 
 Incl weights code???
@@ -167,7 +167,7 @@ wgt = 831760.0 / 10244307
 
 6. ZJets:  
 
-DAS name: [ZJetsToQQ_HT-*to*_TuneCP5_13TeV-madgraphMLM-pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FZJetsToQQ_HT-*to*_TuneCP5_13TeV-madgraphMLM-pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
+DAS name: [ZJetsToQQ_HT-\*to\*_TuneCP5_13TeV-madgraphMLM-pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FZJetsToQQ_HT-*to*_TuneCP5_13TeV-madgraphMLM-pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
 
 [ZJets weight code](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L405)
   
@@ -179,7 +179,7 @@ DAS name: [ZJetsToQQ_HT-*to*_TuneCP5_13TeV-madgraphMLM-pythia8](https://cmsweb.c
 
 7. WJets:  
 
-DAS name: [WJetsToQQ_HT-*to*_TuneCP5_13TeV-madgraphMLM-pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FWJetsToQQ_HT-*to*_TuneCP5_13TeV-madgraphMLM-pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
+DAS name: [WJetsToQQ_HT-\*to\*_TuneCP5_13TeV-madgraphMLM-pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FWJetsToQQ_HT-*to*_TuneCP5_13TeV-madgraphMLM-pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
 
 [WJets weight code ](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L415)
 
