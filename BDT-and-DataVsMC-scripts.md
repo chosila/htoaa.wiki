@@ -76,6 +76,10 @@ Note: currently I am using the baseline + high discriminatory to match Brooks' N
 Only LHE weights are used. 
 1. ggH MC:  
 
+Cross section: 43920 fb (for 100% H --> aa --> 4b branching)
+DAS name: privately produced
+  - UL [SUSY*HToAATo4B_M-*_TuneCP5_13TeV_madgraph_pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FSUSY*HToAATo4B_M-*_TuneCP5_13TeV_madgraph_pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
+
 [GGH weight code](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L345)  
 wgt = 3.9 - 0.4*log(FatJet_pt)/log(2)  
 wgt < 0.1 --> 0.1
@@ -84,17 +88,20 @@ wgt < 0.1 --> 0.1
 
 2. BGenFilter: 
 
+DAS name: [QCD_HT*to*_BGenFilter_TuneCP5_13TeV-madgraph-pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FQCD_HT*to*_BGenFilter_TuneCP5_13TeV-madgraph-pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
+RunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v16_L1v1-v1
+
 [BGen weights code](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L349)## 
 
-|LHE_HT Range|Weight|
-|----------|-------|
-| 200-300 | 1 |
-| 300-500 | 0.259 |
-| 500-700 | 0.0515 | 
-| 700-1000 | 0.01666 | 
-| 1000-1500 | 0.00905 | 
-| 1500-2000 |  0.003594 | 
-| 2000-Inf | 0.001401 | 
+| LHE_HT Range | Weight | Cross section (fb) |
+|----------|-------|--------------------|
+| 200-300 | 1 | 111800000 |
+| 300-500 | 0.259 | 28070000 |
+| 500-700 | 0.0515 | 3082000 |
+| 700-1000 | 0.01666 | 724200 |
+| 1000-1500 | 0.00905 | 138200 |
+| 1500-2000 |  0.003594 | 13610 |
+| 2000-Inf | 0.001401 | 2909 |
 
 Xsec_wgt = 21.56
 QCD Correction:  
@@ -105,17 +112,19 @@ final_weights = LHE_weights\*QCD_corrections\*Xsec_wgt
 
 3. bEnriched: 
 
+DAS name: [QCD_bEnriched_HT*to*_TuneCP5_13TeV-madgraph-pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FQCD_bEnriched_HT*to*_TuneCP5_13TeV-madgraph-pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
+
 [bEnr weights code](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L375)
 
-|LHE_HT Range|Weight|
-|----------|-------|
-| 200-300 | 1 |
-| 300-500 | 0.33 |
-| 500-700 | 0.034 | 
-| 700-1000 | 0.034 | 
-| 1000-1500 | 0.024 | 
-| 1500-2000 |  0.0024 | 
-| 2000-Inf | 0.00044 | 
+| LHE_HT Range | Weight | Cross section (fb) |
+|----------|-------|--------------------|
+| 200-300 | 1 | 80430000 |
+| 300-500 | 0.33 | 16620000 |
+| 500-700 | 0.034 | 1487000 |
+| 700-1000 | 0.034 | 296000 |
+| 1000-1500 | 0.024 | 46610 |
+| 1500-2000 |  0.0024 | 3720 |
+| 2000-Inf | 0.00044 | 646.2 |
 
 Xsec_wgt = 8.20
 QCD Correction:  
@@ -124,27 +133,61 @@ wgt < 0.1 --> 0.1
 
 final_weights = LHE_weights\*QCD_corrections\*Xsec_wgt
 
-4. TTBar Jets: 
+4. QCD Inclusive: 
+
+DAS name: [QCD_HT*to*_TuneCP5_13TeV-madgraphMLM-pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FQCD_HT*to*_TuneCP5_13TeV-madgraphMLM-pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
+  - May also want to investigate [QCD_HT*to*_TuneCP5_PSWeights_13TeV-madgraph-pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FQCD_HT*to*_TuneCP5_PSWeights_13TeV-madgraph-pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
+
+Incl weights code???
+
+| LHE_HT Range | Weight | Cross section (fb) |
+|----------|-------|--------------------|
+| 200-300 | ? | 80430000 | 1547000000 |
+| 300-500 | ? | 16620000 | 322600000 |
+| 500-700 | ? | 1487000 | 29980000 |
+| 700-1000 | ? | 296000 | 6334000 |
+| 1000-1500 | ? | 46610 | 1088000 |
+| 1500-2000 |  ? | 3720 | 99110 |
+| 2000-Inf | ? | 646.2 | 20230 |
+
+Xsec_wgt = ???
+QCD Correction: ??? 
+wgt = ???
+
+final_weights = ???
+
+
+5. TTBar Jets: 
+
+Cross section: 831760 fb
+DAS name: [TTJets_TuneCP5_13TeV-amcatnloFXFX-pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FTTJets_TuneCP5_13TeV-amcatnloFXFX-pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
+
 [TTbar weight code ](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L402)  
 wgt = 831760.0 / 10244307
 
-5. ZJets:  
+6. ZJets:  
+
+DAS name: [ZJetsToQQ_HT-*to*_TuneCP5_13TeV-madgraphMLM-pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FZJetsToQQ_HT-*to*_TuneCP5_13TeV-madgraphMLM-pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
+
 [ZJets weight code](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L405)
   
-|LHE_HT range|Weight|
-|------------|------|
-| 400-600 | 145400/16704355 |
-| 600-800 | 34000/14642701 |
-| > 800 | 18670/10561192 | 
+| LHE_HT Range | Weight | Cross section (fb) |
+|----------|-------|--------------------|
+| 400-600 | 145400/16704355 | 145400 |
+| 600-800 | 34000/14642701 | 34000 |
+| > 800 | 18670/10561192 | 18670 |
 
-6. WJets:  
+7. WJets:  
+
+DAS name: [WJetsToQQ_HT-*to*_TuneCP5_13TeV-madgraphMLM-pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FWJetsToQQ_HT-*to*_TuneCP5_13TeV-madgraphMLM-pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
+
 [WJets weight code ](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L415)
 
-|LHE_HT range|Weight|
-|------------|------|
-| 400-600 | 315600/10071273 |
-| 600-800 | 68570/15298056 |
-| > 800 | 34900/14627242 | 
+| LHE_HT Range | Weight | Cross section (fb) |
+|----------|-------|--------------------|
+| 400-600 | 315600/10071273 | 315600 |
+| 600-800 | 68570/15298056 | 68570 |
+| > 800 | 34900/14627242 | 34900 |
 
 
 
