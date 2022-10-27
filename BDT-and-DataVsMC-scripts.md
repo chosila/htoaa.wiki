@@ -78,7 +78,7 @@ Only LHE weights are used.
 
 Cross section: 43920 fb (for 100% H --> aa --> 4b branching)
 DAS name: privately produced
-  - UL [SUSY*HToAATo4B_M-*_TuneCP5_13TeV_madgraph_pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FSUSY*HToAATo4B_M-*_TuneCP5_13TeV_madgraph_pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
+  - UL [SUSY\*HToAATo4B_M-\*_TuneCP5_13TeV_madgraph_pythia8](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FSUSY*HToAATo4B_M-*_TuneCP5_13TeV_madgraph_pythia8%2FRunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v*%2FNANOAODSIM)
 
 [GGH weight code](https://github.com/chosila/htoaa/blob/extraBg/dataManager.py#L345)  
 wgt = 3.9 - 0.4*log(FatJet_pt)/log(2)  
